@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link href="/styles.css" rel="stylesheet" />
+        <!-- fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+        <!-- scripts -->
+        <script src="./node_modules/html2canvas/dist/html2canvas.min.js"> </script>
+        <script src="/script.js" defer> </script>
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    </head>
+
+    <body>
+        <section id="header">
+            <h1>Create an ECM Schedule</h1>
+            <div id="buttonDiv">
+                <button onclick="PrintDiv(document.getElementById('print'));">Save <i class='bx bxs-download'></i></button>
+                <button id="random">Randomize</button>
+                <!-- <button onclick="clearTable(); updateTable();">Clear Table</button> -->
+            </div>
+        </section>
+        <section id="mainContainer">
+            <div id="inputDiv">
+                <label for="startDate"><span class="label">Start Date:</span></label>
+                <input type="date" id="startDate" placeholder="MM-DD-YYYY" />
+                <label for="dayWeekInput"><span class="label">Day of the Week:</span></label>
+                <select id="dayWeekInput">
+                    <option value="sunday">Sunday</option>
+                    <option value="monday">Monday</option>
+                    <option value="tuesday">Tuesday</option>
+                    <option value="wednesday">Wednesday</option>
+                    <option value="thursday">Thursday</option>
+                    <option value="friday">Friday</option>
+                    <option value="saturday">Saturday</option>
+                </select>
+                <label for="names"><span class="label">List of Names:</span></label>
+                <textarea id="names" rows="5" cols="20"></textarea>
+                
+
+            </div>
+            <div id="print">
+                <h1 id="schedTitle">Sunday Schedule</h1>
+                <p id="schedDesc"></p>
+                <!-- <table id="dataTable">
+
+                    <thead id="dataTableHead">
+                    </thead>
+
+                    <tbody id="dataTableBody">
+                    </tbody>
+                </table> -->
+            </div>
+        </div>
+    </section>
+
+    <section id="info">
+        <div class="infoDiv" id="mainInfo">
+        <h3>How does this work?</h3>
+        <p>Please enter a list of names, with <b>one name per line</b>,  in the area under <b>"List of Names"</b>. <br />For example: </p>
+            <ul>
+                <li> Juan </li>  
+                <li>Aaron    </li>  
+                <li>Zarepta    </li>  
+                <li>Sharon   </li>  
+                <li>Abdeel    </li>  
+                <li>Abda   </li>  
+            </ul>
+        <p>
+            Based on the selected <b>start date</b> and <b>day of the week</b>, inputting this list of names creates a table of schedules on the right, assigning the days that correspond to the selected day of the week to one name until the list of names is exhausted.
+        </p>
+        <p>
+            The order of the name-date assignments depends on the list's order; you can shuffle this by clicking the button <b>"Randomize".</b>
+        </p>
+        <p>
+            Once you're done and happy with your schedule, you may click <b>"Save"</b> to download it as an image.
+        </p>
+        </div>
+        <div class="infoDiv">
+        <h4>Try it!</h4>
+        <p>Try creating a schedule by copying the list of names below.</p>
+                    <button onclick=copyText();"">Copy</button>
+
+            <ul id="copyList">
+                <li>Bless </li>  
+                <li>Caleb    </li>  
+                <li>Zhev    </li>  
+                <li>Camille   </li>  
+                <li>Kim Cyrille    </li>  
+                <li>Jimmy   </li>  
+                <li>Mark </li>  
+                <li>Aivan </li>  
+                <li>Cedrick </li>  
+                <li>Paolo </li>  
+                <li>Shantal </li>  
+                <li>Jamaica </li>  
+                <li>Nona </li>  
+                <li>Vinmark </li>  
+                <li>Joy </li>  
+                <li>Nhoriel </li>  
+                <li>Jasmine </li>  
+                <li>Samantha </li>  
+                <li>Maria </li>  
+                <li>Kimberly </li>  
+                <li>Marlyn </li>  
+                <li>Rene </li>  
+                <li>Mark Rhod </li>  
+                <li>Jeremia </li>  
+                <li>Gwen </li>  
+                <li>Sharika </li>  
+            </ul>
+        </div>
+    </section>
+</html>

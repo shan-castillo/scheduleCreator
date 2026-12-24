@@ -1,0 +1,210 @@
+/* Variables */
+:root {
+    --orange-color:         #876b2a;
+    --text-color:           #7b4d11;
+    --gray-text-color:      #887c7c;
+    --bg-color:             #fdfbf8;
+    --bg-color-highlight:   #f9f7f2;
+    --gray-1: rgb(205, 198, 198);
+    --gray-2: rgb(168, 163, 163);
+}
+
+body {
+    color: var(--text-color);
+    width: 100%;
+    margin: auto;
+    background-color: var(--bg-color);
+    background-image: linear-gradient(to top left, #f7f3ef, #fdfbf8);
+    font-family: 'DM Sans', sans-serif;
+    display: flexbox;
+    flex-direction: row;
+    box-sizing: border-box;
+    padding: 2rem;
+}
+section {
+    width: 100%;
+    /* background-color: lightblue; */
+    display: flex;
+    margin: auto;
+    width: 1200px;
+    
+}
+section#info {
+    margin-top: 4rem;
+    /* background-color: lightblue; */
+    flex-direction: row;
+    justify-content: space-between;
+}
+#mainContainer {
+    border: 1px solid var(--gray-text-color);
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    box-shadow: 7px 5px 0px var(--gray-1);
+
+    /* overflow: auto; */
+    width: 1200px;
+    min-height: 600px;
+    /* min-height: fit-content; */
+}
+div {
+    /* display: inline-block; */
+    /* margin: auto; */
+    text-align: center;
+    padding: 1rem;
+}
+.infoDiv {
+    text-align: justify;
+    width: 40%;
+    margin: 0 1rem;
+    padding: 3rem;
+}
+#inputDiv {
+    background-color: var(--bg-color-highlight);
+    width: 30%;
+    border-right: 1px solid var(--gray-text-color);
+    padding: 2rem;
+    /* height: 100%; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 300px;
+}
+#print {
+    background-color: var(--bg-color);
+    flex-grow: 1;
+    padding: 2rem 2rem 3rem 2rem;
+}
+h1, h3, h4 {
+    /* font-weight: 700; */
+    /* font-size: 100px; */
+    font-family: Fraunces, serif;
+}
+p {
+    font-family: 'DM Sans', sans-serif;
+}
+textarea {
+    background-color: var(--bg-color-highlight);
+    color: var(--text-color);
+
+    outline: none;
+    width: 70%;
+    height: 60%;
+    max-width: 70%;
+    white-space: pre;
+    overflow-wrap: normal;
+    resize: vertical;
+    font-family: 'DM Sans', sans-serif;
+    /* border-radius: 0.5rem; */
+    padding: 1rem;
+    font-size: 1rem;
+}
+input, select {
+    display: block;
+    margin: 0.5rem auto;
+    width: 8rem;
+    min-width: 8rem;
+    background-color: var(--bg-color-highlight);
+    color: var(--text-color);
+    border: 1px solid var(--gray-text-color);
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    /* border-radius: 0.5rem; */
+    padding: 0.4rem;
+    /* font-size: 1rem; */
+}
+select {
+    width: 9rem;
+}
+section#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#buttonDiv {
+    /* background-color: #887c82; */
+    padding: 0;
+    display: flex;
+    justify-content: flex-start;
+    width: 400px;
+    margin-left: 40px;
+    flex-direction: row-reverse;
+    gap: 0.5rem;
+}
+#buttonDiv button, button {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    font-weight: 600;
+    padding: 0.8rem;
+    outline: none;
+    border: none;
+    border-radius: 0.5rem;
+    width: 150px;
+    margin: 0.6rem;
+    margin-right: 0;
+    /* display: block; */
+}
+#buttonDiv button .bx {
+    color: var(--bg-color);
+    position: relative;
+    margin-left: 3px;
+    top: 1px;
+}
+label {
+    display: inline-block;
+    text-align: center;
+    width: 80%;
+    margin-bottom: 0.2rem;
+}
+.label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.label:before, .label:after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid var(--text-color);
+    margin: auto;
+}
+table {
+    /* padding: 1rem; */
+    border-collapse: collapse;
+    border: 1px solid var(--gray-text-color);
+    /* width: 100%; */
+    display: inline-table;
+    margin: 10px; 
+    /* ^@@@ */
+}
+td, th {
+    padding: 0.6rem 1rem;
+    border-collapse: collapse;
+    border: 1px solid var(--gray-text-color);
+    border-bottom: none;
+    border-right: none;
+}
+th[scope="row"] {
+    font-weight: normal;
+    font-style: italic;
+    text-align: justify;
+    text-align-last: justify;
+    text-justify: inter-character;
+    white-space: nowrap;
+    width: 100px;
+    border-left: none;
+}
+th[scope="col"] {
+    background-color: #f6da76;
+    border-left: none;
+    border-top: none;
+
+}
+ul {
+   list-style-type: none; 
+}
+#copyList {
+
+}
+#mainInfo {
+    border: 1px solid var(--gray-1);
+}
