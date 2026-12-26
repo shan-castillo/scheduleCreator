@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <link href="/styles.css" rel="stylesheet" />
+        <link href="styles.css" rel="stylesheet" />
         <!-- fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
         <!-- scripts -->
         <script src="./node_modules/html2canvas/dist/html2canvas.min.js"> </script>
-        <script src="/script.js" defer> </script>
+        <script src="script.js" defer> </script>
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
 
     <body>
         <section id="header">
-            <h1>Create an ECM Schedule</h1>
+            <span class="title"><h1 >Create an ECM Schedule</h1></span>
             <div id="buttonDiv">
-                <button onclick="PrintDiv(document.getElementById('print'));">Save <i class='bx bxs-download'></i></button>
-                <button id="random">Randomize</button>
+                <button onclick="PrintDiv(document.getElementById('print'));" id="saveBtn">Save <i class='bx bxs-download'></i></button>
+                <button id="random">Shuffle <i class='bx bx-shuffle'></i></button>
                 <!-- <button onclick="clearTable(); updateTable();">Clear Table</button> -->
             </div>
         </section>
@@ -26,6 +27,7 @@
                 <label for="startDate"><span class="label">Start Date:</span></label>
                 <input type="date" id="startDate" placeholder="MM-DD-YYYY" />
                 <label for="dayWeekInput"><span class="label">Day of the Week:</span></label>
+
                 <select id="dayWeekInput">
                     <option value="sunday">Sunday</option>
                     <option value="monday">Monday</option>
@@ -35,6 +37,8 @@
                     <option value="friday">Friday</option>
                     <option value="saturday">Saturday</option>
                 </select>
+                <label for="typeOfSched"><span class="label">Type of Schedule:</span></label>
+                <input type="text" id="typeOfSched" placeholder="Dwelling" value="Dwelling" />
                 <label for="names"><span class="label">List of Names:</span></label>
                 <textarea id="names" rows="5" cols="20"></textarea>
                 
@@ -71,16 +75,18 @@
             Based on the selected <b>start date</b> and <b>day of the week</b>, inputting this list of names creates a table of schedules on the right, assigning the days that correspond to the selected day of the week to one name until the list of names is exhausted.
         </p>
         <p>
-            The order of the name-date assignments depends on the list's order; you can shuffle this by clicking the button <b>"Randomize".</b>
+            The order of the name-date assignments depends on the list's order; you can shuffle this by clicking the button <b>"Shuffle".</b>
         </p>
         <p>
             Once you're done and happy with your schedule, you may click <b>"Save"</b> to download it as an image.
         </p>
+        <img src="howTo.gif" alt="how to use the website" />
+        <!-- @@@ update this gif, you used this website with width 1280 https://www.freeconvert.com/convert/mp4-to-gif/download -->
         </div>
         <div class="infoDiv">
         <h4>Try it!</h4>
-        <p>Try creating a schedule by copying the list of names below.</p>
-                    <button onclick=copyText();"">Copy</button>
+        <p>Try creating a schedule by copying the list of names below, and pasting it into <b>"List of Names"</b>.</p>
+                    <button onclick="copyText();" id="copyBtn">Copy <i class='bx bxs-copy' ></i></button>
 
             <ul id="copyList">
                 <li>Bless </li>  

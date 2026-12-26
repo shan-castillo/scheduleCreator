@@ -10,7 +10,23 @@ function PrintDiv(div) {
     }).then(canvas => {
         var myImage = canvas.toDataURL();
         downloadURI(myImage, "schedule.png");
+        
+        setTimeout(() => {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = originalText;
+        }, 1000);
+    })
+    .catch(err => {
+        console.error("Export failed:", err);
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalText;
     });
+
+    const originalText = saveBtn.innerHTML;
+    saveBtn.disabled = true;
+    saveBtn.innerHTML = "Saving...";
+    
+    
 }
 
 function downloadURI(uri, name) {
@@ -43,6 +59,16 @@ function randomizeNames() {
         if(i != namesArr.length-1) str += "\n";
     }
     userInput.value = str;
+
+    var originalText = randomizeBtn.innerHTML;
+
+    randomizeBtn.disabled = true;
+    randomizeBtn.innerHTML = "Shuffled <i class='bx bx-check' ></i>";
+    
+    setTimeout(() => {
+        randomizeBtn.disabled = false;
+        randomizeBtn.innerHTML = originalText;
+    }, 500);
 }
 
 function shuffle(array) {       //https://bost.ocks.org/mike/shuffle/
@@ -155,11 +181,19 @@ function updateTable(event) {
         var name;
         var monthName = "January";
         //tables creation logic arghjahdsad                                      //@@@honestly just rework the logic here
+        
+        if(daysOfWeekArrFull[0].getMonth() != month) {
+            numMonths++;
+            console.log("@@@INCREMENDTED NUMMONTHS!");
+        }
+
         for(let i = 0, monthIndex = month, monthCtr = 0; monthCtr<numMonths; monthCtr++, monthIndex = (monthIndex+1)%12) {        //create table for each month in monthArr
 
             // if(i >= monthArr[monthIndex].length) {
             //     monthIndex = (monthIndex+1)%12;
             // }
+
+            
             
             let tbl  = document.createElement('table');
 
@@ -199,7 +233,8 @@ function updateTable(event) {
                 let td = tr.insertCell();
                 if(typeof monthArr[monthIndex][i2] !== 'undefined'){
                     // td.appendChild(document.createTextNode(`${monthArr[monthIndex][i2].toLocaleDateString("en-US", options)}` ));
-                    td.outerHTML = `<th scope="row">${monthArr[monthIndex][i2].toLocaleDateString("en-US", options)}</th>`;
+                    // td.outerHTML = `<th scope="row">${monthArr[monthIndex][i2].toLocaleDateString("en-US", options).slice(4)}</th>`;
+                    td.outerHTML = `<th scope="row">${monthArr[monthIndex][i2].toLocaleDateString("en-US", options).charAt(4) + monthArr[monthIndex][i2].toLocaleDateString("en-US", options).charAt(5)}</th>`;
                 }
                 else 
                 td.outerHTML = "<th scope='row'>&nbsp</th>";
@@ -223,18 +258,24 @@ function updateTable(event) {
 
         }
 
-        
+        updateTableColor();
     }
 }
 
 var namesArr = [];
+var namesArrTemp = [];
 var numMonths = 1;
 
 function parseData() {
 
-    namesArr = userInput.value.split("\n");
+    namesArrTemp = userInput.value.split("\n");
+    namesArr = [];
+    for(let i = 0; i<namesArrTemp.length; i++) {
+        if(namesArrTemp[i].trim()) {
+            namesArr.push(namesArrTemp[i]);
+        }
+    }
     console.log(JSON.stringify(namesArr));
-
 }
 
 //date stuff
@@ -245,10 +286,12 @@ startDate.addEventListener("click", updateTable);
 startDate.addEventListener("input", updateTable);
 dayWeekInput.addEventListener("click", updateTable);
 dayWeekInput.addEventListener("input", updateTable);
+dayWeekInput.addEventListener("input", updateTypeSched);
 startDate.addEventListener("click", updateText);
 startDate.addEventListener("input", updateText);
 dayWeekInput.addEventListener("click", updateText);
 dayWeekInput.addEventListener("input", updateText);
+typeOfSched.addEventListener("input", updateText);
 
 var daysOfWeekArr = [];
 var daysOfWeekArrFull = [];
@@ -320,6 +363,7 @@ function updateDate(length) {
     // let startMonth = daysOfWeekArr[j].getMonth();
     // let endMonth = daysOfWeekArr[daysOfWeekArr.length - 1].getMonth();
     month = daysOfWeekArr[0].getMonth(); //value \in [0, 11] 
+    year = daysOfWeekArr[0].getFullYear();
     for(let j = 0; j < numMonths; month++, j++ ) {
         
         daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -365,8 +409,18 @@ function updateText() {
 
     schedTitle.innerHTML = dayOfWeek.charAt(0).toUpperCase() + dayOfWeek.slice(1) + " Schedule";
     if(daysOfWeekArr.length != 0) {
-        schedDesc.innerHTML = daysOfWeekArr[0].toLocaleDateString("en-US", options) + " -> " + daysOfWeekArr[daysOfWeekArr.length-1].toLocaleDateString("en-US", options);
+        if(typeOfSched.value) {
+            schedDesc.innerHTML = daysOfWeekArr[0].toLocaleDateString("en-US", options) + " -> " + daysOfWeekArr[daysOfWeekArr.length-1].toLocaleDateString("en-US", options) + "<br />" + "Every " + dayOfWeek.charAt(0).toUpperCase() + dayOfWeek.slice(1);
+            schedTitle.innerHTML = typeOfSched.value + " Schedule";
+        }
+        else
+            schedDesc.innerHTML = daysOfWeekArr[0].toLocaleDateString("en-US", options) + " -> " + daysOfWeekArr[daysOfWeekArr.length-1].toLocaleDateString("en-US", options);
     }
+
+    
+
+    updateTableColor();
+    
 }
 
 function clearTable() {
@@ -375,6 +429,75 @@ function clearTable() {
 
 function copyText() {
     // copy text into clipboard
-    navigator.clipboard.writeText
+    const originalText = copyBtn.innerHTML;
+    try {
+        navigator.clipboard.writeText
         ("Bless\nCaleb\nZhev\nCamille\nKim Cyrille\nJimmy\nMark\nAivan\nCedrick\nPaolo\nShantal\nJamaica\nNona\nVinmark\nJoy\nNhoriel\nJasmine\nSamantha\nMaria\nKimberly\nMarlyn\nRene\nMark Rhod\nJeremia\nGwen\nSharika");
+        copyBtn.disabled = true;
+        copyBtn.innerHTML = "Copied!";
+        
+        setTimeout(() => {
+            copyBtn.disabled = false;
+            copyBtn.innerHTML = originalText;
+        }, 1000);
+        
+    } catch(err) {
+        console.error("Failed to copy: ", err);
+    }
+    
+
+    
+}
+
+function updateTypeSched() {
+    var dayOfWeek = dayWeekInput.value;
+    switch(dayOfWeek) {
+        case "sunday": typeOfSched.value = "Dwelling";
+        break
+        case "tuesday": typeOfSched.value = "Intercession";
+        break
+        case "wednesday": typeOfSched.value = "Online Bible Sharing";
+        break
+        case "thursday": typeOfSched.value = "Midweek Service";
+        break
+        case "friday": typeOfSched.value = "Youth Bible Study";
+        break
+        case "saturday": typeOfSched.value = "Dawn Watch";
+        break
+    }
+}
+function updateTableColor() {
+    var dayOfWeek = dayWeekInput.value;
+    var colHeaders = document.querySelectorAll('th[scope="col"]')
+
+    switch(dayOfWeek) {
+        case "sunday": colHeaders.forEach((th) => {
+                            th.style.backgroundColor = "#030164";
+                        });
+        break
+        case "monday": colHeaders.forEach((th) => {
+                            th.style.backgroundColor = "#640d01";
+                        });
+        break
+        case "tuesday": colHeaders.forEach((th) => {
+                            th.style.backgroundColor = "#6d0177";
+                        });
+        break
+        case "wednesday": colHeaders.forEach((th) => {
+                            th.style.backgroundColor = "#8b8904";
+                        });
+        break
+        case "thursday": colHeaders.forEach((th) => {
+                            th.style.backgroundColor = "#0b7990";
+                        });
+        break
+        case "friday": colHeaders.forEach((th) => {
+                            th.style.backgroundColor = "#347b0e";
+                        });
+        break
+        case "saturday": colHeaders.forEach((th) => {
+                            th.style.backgroundColor = "#7e0841";
+                        });
+        break
+    }
 }
