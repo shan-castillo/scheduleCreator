@@ -5,8 +5,19 @@ document.getElementById("startDate").value = new Date().toLocaleDateString("en-C
 // import html2canvas from 'html2canvas'; //https://html2canvas.hertzen.com/getting-started
 
 function PrintDiv(div) {
+
+    const maxPixels = 16_000_000;
+    const basePixels = div.scrollWidth * div.scrollHeight;
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
+    let scale = isMobile ? 2 : 3;
+    if (basePixels * scale * scale > maxPixels) {
+        scale = Math.max(1, Math.sqrt(maxPixels / basePixels));
+    }
+
     html2canvas(div, {
-        scale: 3
+        scale,
+        useCORS: true
     }).then(canvas => {
         var myImage = canvas.toDataURL();
         downloadURI(myImage, "schedule.png");
